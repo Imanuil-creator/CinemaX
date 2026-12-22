@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15181d">
+  <meta name="description" content="CinemaX — афиша фильмов, расписание кинотеатров и выбор мест онлайн." data-i18n-content="meta-description">
+  <title data-i18n="site-home">CinemaX — кино начинается здесь</title>
+  <link rel="stylesheet" href="/vendor/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/home.js"></script>
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="site-header__inner container-fluid">
+      <a class="brand" href="/" aria-label="CinemaX — главная" data-i18n-aria-label="home-aria"><span>Cinema</span><b>X</b></a>
+      <button class="site-header__toggle" id="nav-toggle" type="button" aria-label="Открыть меню" data-i18n-aria-label="menu-open" aria-expanded="false">☰</button>
+      <nav class="site-nav" id="primary-nav" aria-label="Главное меню" data-i18n-aria-label="primary-nav">
+        <a href="/#premieres" data-i18n="nav-premieres">Премьеры</a>
+        <a href="/#movies" data-i18n="nav-now">В прокате</a>
+        <a href="/cinemas.html" data-i18n="nav-cinemas">Кинотеатры</a>
+        <a href="/?filter=soon#movies" data-i18n="nav-soon">Скоро</a>
+      </nav>
+      <div class="site-header__tools">
+        <label class="sr-only" for="language-select" data-i18n="language-label">Язык</label>
+        <select class="header-select header-select--language" id="language-select" aria-label="Язык" data-i18n-aria-label="language-label">
+          <option value="ru">RU</option><option value="kk">KZ</option><option value="en">EN</option>
+        </select>
+        <a class="account-link" href="/account.html" data-i18n="sign-in">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__art film-art film-art--aurora" id="hero-art" role="img" aria-label="Постер фильма">
+        <video class="hero__video" id="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <span class="film-art__halo"></span><span class="film-art__orb"></span><span class="film-art__horizon"></span>
+        <span class="hero__art-caption" data-i18n="hero-caption">CINEMAX ORIGINALS · 2026</span>
+      </div>
+      <div class="hero__shade"></div>
+      <div class="hero__content container">
+        <p class="eyebrow" id="hero-kicker" data-i18n="hero-loading">Фильм недели</p>
+        <p class="hero__error" id="hero-load-error" hidden></p>
+        <h1 id="hero-title" data-i18n="hero-placeholder">Выбранный фильм</h1>
+        
+        <div class="hero__actions">
+          <a class="button button--primary" id="hero-buy" href="/" data-i18n="buy-ticket">Выбрать сеанс <span aria-hidden="true">↗</span></a>
+          <a class="button button--ghost" id="hero-info" href="/#movies" data-i18n="film-info">О фильме</a>
+          <button class="video-audio-toggle" id="hero-audio-toggle" type="button" aria-pressed="false" hidden data-i18n="trailer-sound-on">Включить звук</button>
+        </div>
+        <div class="hero__controls" aria-label="Фильмы на баннере">
+          <button id="hero-prev" type="button" aria-label="Предыдущий фильм">←</button>
+          <span id="hero-counter">01 / 03</span>
+          <button id="hero-next" type="button" aria-label="Следующий фильм">→</button>
+        </div>
+      </div>
+      <div class="hero__side-note" data-i18n="hero-side-note">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ В ЗАЛЕ</div>
+    </section>
+
+    <section class="section section--paper" id="premieres">
+      <div class="section__heading container">
+        <div><p class="eyebrow eyebrow--dark" data-i18n="section-this-week">НА ЭТОЙ НЕДЕЛЕ</p><h2 data-i18n="section-premieres">Премьеры</h2></div>
+        <a class="text-link" href="/#movies" data-i18n="all-films">Все фильмы <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="film-strip container" id="premiere-grid" aria-live="polite"><p class="loading-state" data-i18n="loading-premieres">Загружаем афишу…</p></div>
+    </section>
+
+    <section class="section section--light" id="movies">
+      <div class="section__heading container">
+        <div><p class="eyebrow eyebrow--dark" data-i18n="section-pick">ВЫБИРАЙТЕ СВОЙ ЖАНР</p><h2 data-i18n="section-now">Сейчас в кино</h2></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="movie-search" type="search" maxlength="80" placeholder="Найти фильм" data-i18n-placeholder="search-film" autocomplete="off"></label>
+      </div>
+      <div class="filter-row container" id="movie-filters" aria-label="Фильтры фильмов" data-i18n-aria-label="filter-aria">
+        <button class="filter-chip is-active" data-filter="all" type="button" data-i18n="filter-all">Все</button>
+        <button class="filter-chip" data-filter="premieres" type="button" data-i18n="filter-premieres">Премьеры</button>
+        <button class="filter-chip" data-filter="soon" type="button" data-i18n="filter-soon">Скоро</button>
+      </div>
+      <div class="movie-grid container" id="movie-grid" aria-live="polite"><p class="loading-state" data-i18n="loading-films">Загружаем фильмы…</p></div>
+    </section>
+
+    <section class="cinema-banner">
+      <div class="cinema-banner__orb" aria-hidden="true"></div>
+      <div class="container cinema-banner__inner">
+        <h2 data-i18n="banner-title">Планы на вечер<br>уже сложились</h2>
+        <p data-i18n="banner-copy">Выберите удобный кинотеатр, время и любимое место в зале.</p>
+        <a class="button button--light" href="/cinemas.html" data-i18n="find-cinema">Найти кинотеатр <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="section section--paper" id="cinemas-preview">
+      <div class="section__heading container"><div><p class="eyebrow eyebrow--dark" data-i18n="section-near">РЯДОМ С ВАМИ</p><h2 data-i18n="nav-cinemas">Кинотеатры</h2></div><a class="text-link" href="/cinemas.html" data-i18n="all-cinemas">Все кинотеатры ↗</a></div>
+      <div class="cinema-preview container" id="cinema-preview-list"><p class="loading-state" data-i18n="loading-cinemas">Загружаем кинотеатры…</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__top"><a class="brand brand--footer" href="/"><span>Cinema</span><b>X</b></a><p data-i18n="footer-tagline">Хорошее кино ближе, чем кажется.</p><a href="/account.html" data-i18n="footer-account">Аккаунт и билеты</a></div>
+    <div class="container site-footer__bottom"><span>© <span data-current-year></span> CinemaX · <span data-i18n="project-note">учебный проект</span></span><span data-i18n="demo-note">Демо-бронирование · реальные списания отключены</span></div>
+  </footer>
+</body>
+</html>

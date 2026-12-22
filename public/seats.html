@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#15181d"><title data-i18n="site-seats">Выбор мест — CinemaX</title><link rel="stylesheet" href="/vendor/css/bootstrap.min.css"><link rel="stylesheet" href="/css/styles.css"><script type="module" src="/js/seats.js"></script></head>
+<body data-page="seats">
+  <header class="site-header"><div class="site-header__inner container-fluid"><a class="brand" href="/" aria-label="CinemaX — главная" data-i18n-aria-label="home-aria"><span>Cinema</span><b>X</b></a><button class="site-header__toggle" id="nav-toggle" type="button" aria-label="Открыть меню" data-i18n-aria-label="menu-open" aria-expanded="false">☰</button><nav class="site-nav" id="primary-nav" aria-label="Главное меню" data-i18n-aria-label="primary-nav"><a href="/#premieres" data-i18n="nav-premieres">Премьеры</a><a href="/#movies" data-i18n="nav-now">В прокате</a><a href="/cinemas.html" data-i18n="nav-cinemas">Кинотеатры</a><a href="/?filter=soon#movies" data-i18n="nav-soon">Скоро</a></nav><div class="site-header__tools"><label class="sr-only" for="language-select" data-i18n="language-label">Язык</label><select class="header-select header-select--language" id="language-select" aria-label="Язык" data-i18n-aria-label="language-label"><option value="ru">RU</option><option value="kk">KZ</option><option value="en">EN</option></select><a class="account-link" href="/account.html" data-i18n="sign-in">Войти</a></div></div></header>
+  <main class="seat-page container">
+    <a class="back-link" id="back-to-movie" href="/" data-i18n="back-movie">← Назад к фильму</a>
+    <section class="screening-summary" id="screening-summary"><div class="loading-state" data-i18n="loading-screening">Загружаем схему зала…</div></section>
+    <div class="seat-layout">
+      <div class="seat-layout__map">
+        <div class="screen-label"><span data-i18n="screen-label">ЭКРАН</span></div>
+        <div id="seat-map" class="seat-map" aria-label="Выберите места" data-i18n-aria-label="seat-map-aria"></div>
+        <div class="seat-legend"><span><i class="legend-seat legend-seat--free"></i><span data-i18n="seat-free">Свободно</span></span><span><i class="legend-seat legend-seat--taken"></i><span data-i18n="seat-taken">Занято</span></span><span><i class="legend-seat legend-seat--premium"></i><span data-i18n="seat-premium">Premium</span></span><span><i class="legend-seat legend-seat--vip"></i><span data-i18n="seat-vip">VIP</span></span></div>
+      </div>
+      <aside class="checkout-card">
+        <p class="eyebrow eyebrow--dark" data-i18n="checkout-title">ВАШ ЗАКАЗ</p><h2 data-i18n="checkout-seats">Места и билеты</h2>
+        <div id="selected-list" class="selected-list"><p class="muted" data-i18n="select-seat-first">Выберите места в зале.</p></div>
+        <div class="checkout-card__total"><span data-i18n="total-label">Итого</span><strong id="selected-total">0 ₸</strong></div>
+        <p class="demo-hint" data-i18n="demo-hint">Только учебная покупка: карту вводить не нужно, списаний не будет.</p>
+        <form id="booking-form" class="form-stack">
+          <p class="checkout-auth-hint" id="checkout-auth-hint" data-i18n="checkout-auth-hint">Чтобы оформить заказ, войдите или создайте аккаунт.</p>
+          <div class="customer-profile-summary" id="customer-profile-summary" hidden>
+            <p><span data-i18n="name-label">Имя</span><strong id="customer-profile-name"></strong></p>
+            <p><span data-i18n="email-label">Email</span><strong id="customer-profile-email"></strong></p>
+          </div>
+          <button class="button button--primary button--wide" id="reserve-button" type="submit" disabled data-i18n="reserve-button">Забронировать учебно</button>
+          <p class="form-message" id="booking-message" role="status"></p>
+        </form>
+      </aside>
+    </div>
+  </main>
+  <dialog class="modal-card" id="checkout-auth-dialog"><form method="dialog"><button class="modal-card__close" type="submit" aria-label="Закрыть" data-i18n-aria-label="close-label">×</button></form><p class="eyebrow eyebrow--dark">CINEMAX ID</p><h2 data-i18n="auth-dialog-title">Войдите или создайте аккаунт</h2><form class="form-stack" id="checkout-auth-form"><label id="checkout-auth-name-field"><span data-i18n="name-label">Имя</span><input name="fullName" type="text" minlength="2" maxlength="80" autocomplete="name" required></label><label><span data-i18n="email-label">Email</span><input name="email" type="email" maxlength="254" autocomplete="email" required></label><label><span data-i18n="password-hint">Пароль (8+ символов)</span><input name="password" type="password" minlength="8" maxlength="100" autocomplete="new-password" required></label><button class="button button--primary button--wide" id="checkout-auth-submit" type="submit" data-i18n="auth-register">Создать аккаунт и продолжить</button><button class="text-link auth-mode-toggle" id="checkout-auth-toggle" type="button" data-i18n="auth-switch-login">Уже есть аккаунт? Войти</button><p class="form-message" id="checkout-auth-message" role="status"></p></form></dialog>
+  <dialog class="modal-card" id="payment-dialog"><form method="dialog"><button class="modal-card__close" aria-label="Закрыть" data-i18n-aria-label="close-label">×</button></form><p class="eyebrow eyebrow--dark" data-i18n="demo-checkout">УЧЕБНАЯ ОПЛАТА</p><h2 data-i18n="demo-pay-title">Учебное подтверждение</h2><p data-i18n="demo-pay-copy">Нажимая кнопку, вы завершаете только демонстрационный заказ. Карта не используется, деньги не списываются.</p><div class="demo-ticket-summary" id="demo-ticket-summary"></div><button class="button button--primary button--wide" id="confirm-demo" type="button" data-i18n="confirm-demo">Подтвердить покупку</button><p class="form-message" id="payment-message" role="status"></p></dialog>
+  <dialog class="modal-card modal-card--ticket" id="ticket-dialog"><form method="dialog"><button class="modal-card__close" aria-label="Закрыть" data-i18n-aria-label="close-label">×</button></form><div class="ticket-stamp" data-i18n="ticket-stamp">CINEMAX · ДЕМО</div><h2 data-i18n="ticket-ready">Билет готов</h2><p class="ticket-code" id="ticket-code"></p><div id="ticket-detail"></div><p class="demo-hint" data-i18n="ticket-demo-note">Это демонстрационный электронный билет, он не дает права посещения реального кинотеатра.</p><button class="button button--dark button--wide" id="close-ticket" type="button" data-i18n="close-button">Готово</button></dialog>
+  <footer class="site-footer"><div class="container site-footer__top"><a class="brand brand--footer" href="/"><span>Cinema</span><b>X</b></a><p data-i18n="footer-tagline">Хорошее кино ближе, чем кажется.</p><a href="/account.html" data-i18n="footer-account">Аккаунт и билеты</a></div><div class="container site-footer__bottom"><span>© <span data-current-year></span> CinemaX · <span data-i18n="project-note">учебный проект</span></span><span data-i18n="demo-note">Демо-бронирование · реальные списания отключены</span></div></footer>
+</body></html>

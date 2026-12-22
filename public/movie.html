@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#15181d">
+  <title data-i18n="site-home">CinemaX — кино начинается здесь</title><link rel="stylesheet" href="/vendor/css/bootstrap.min.css"><link rel="stylesheet" href="/css/styles.css"><script type="module" src="/js/movie.js"></script>
+</head>
+<body data-page="movie">
+  <header class="site-header"><div class="site-header__inner container-fluid">
+    <a class="brand" href="/" aria-label="CinemaX — главная" data-i18n-aria-label="home-aria"><span>Cinema</span><b>X</b></a><button class="site-header__toggle" id="nav-toggle" type="button" aria-label="Открыть меню" data-i18n-aria-label="menu-open" aria-expanded="false">☰</button>
+    <nav class="site-nav" id="primary-nav" aria-label="Главное меню" data-i18n-aria-label="primary-nav"><a href="/#premieres" data-i18n="nav-premieres">Премьеры</a><a href="/#movies" data-i18n="nav-now">В прокате</a><a href="/cinemas.html" data-i18n="nav-cinemas">Кинотеатры</a><a href="/?filter=soon#movies" data-i18n="nav-soon">Скоро</a></nav>
+    <div class="site-header__tools"><label class="sr-only" for="language-select" data-i18n="language-label">Язык</label><select class="header-select header-select--language" id="language-select" aria-label="Язык" data-i18n-aria-label="language-label"><option value="ru">RU</option><option value="kk">KZ</option><option value="en">EN</option></select><a class="account-link" href="/account.html" data-i18n="sign-in">Войти</a></div>
+  </div></header>
+  <main id="movie-content" class="page-shell"><div class="loading-state container"><span data-i18n="loading-films">Загружаем информацию о фильме…</span></div></main>
+  <footer class="site-footer"><div class="container site-footer__top"><a class="brand brand--footer" href="/"><span>Cinema</span><b>X</b></a><p data-i18n="footer-tagline">Хорошее кино ближе, чем кажется.</p><a href="/account.html" data-i18n="footer-account">Аккаунт и билеты</a></div><div class="container site-footer__bottom"><span>© <span data-current-year></span> CinemaX · <span data-i18n="project-note">учебный проект</span></span><span data-i18n="demo-note">Демо-бронирование · реальные списания отключены</span></div></footer>
+</body></html>
