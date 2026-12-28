@@ -151,7 +151,7 @@ async function createBooking() {
         if (seats.find((seat) => seat.id === seatId)?.occupied) state.selected.delete(seatId);
       }
       renderSeats(); renderSelection();
-    } catch { /* Keep the original booking error visible. */ }
+    } catch {  }
   } finally {
     state.creatingBooking = false;
   }

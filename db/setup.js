@@ -120,7 +120,7 @@ const movieDefinitions = [
   }
 ];
 
-// Формат каждого фильма. Он не зависит от зала.
+
 const screenFormatByMovie = new Map([
   ['tri-kota-dalnie-strany', '2D'],
   ['billi-i-mir-magii', '2D'],
@@ -199,13 +199,11 @@ const cinemaSeed = [
 const cinemaSlugs = cinemaSeed.map((cinema) => cinema.slug);
 const auditoriumNames = ['Зал 1', 'Зал 2'];
 
-// Это формат оборудования зала, отдельный от формата фильма.
 const hallFormatByNumber = {
   1: '2D',
   2: '3D'
 };
 
-// Ручной порядок показов. Повтор slug означает второй показ фильма.
 const hallMovieOrder = {
   1: [
     'tri-kota-dalnie-strany',
@@ -514,7 +512,6 @@ try {
   const schema = await readFile(path.join(here, 'schema.sql'), 'utf8');
   await pool.query(schema);
 
-  // Добавляет колонку и в базу, созданную по старой версии schema.sql.
   await pool.query(
     `ALTER TABLE movies
      ADD COLUMN IF NOT EXISTS screen_format VARCHAR(20) NOT NULL DEFAULT '2D'

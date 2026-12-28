@@ -1,4 +1,4 @@
-Place MP4 trailers in this folder using each film's slug as its filename.
-For example, the Dune trailer should be named dune.mp4.
-The website starts background videos muted because browsers block autoplay with sound.
-Viewers can enable sound with the on-screen control.
+Поместите трейлеры в формате MP4 в эту папку, используя в качестве имени файла слаг (slug) соответствующего фильма.
+Например, трейлер к фильму «Дюна» должен называться dune.mp4.
+Фоновые видео на сайте запускаются без звука, поскольку браузеры блокируют автоматическое воспроизведение со звуком.
+Пользователи могут включить звук с помощью экранного элемента управления.

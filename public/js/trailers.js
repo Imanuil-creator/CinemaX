@@ -1,5 +1,3 @@
-// Add each film's MP4 to public/videos using its slug as the filename.
-// Browsers autoplay the background muted; viewers can enable sound.
 import { translate } from './i18n.js';
 const trailerSlugs = [
   'tri-kota-dalnie-strany', 'billi-i-mir-magii', 'dune', 'bumazhnyy-tigr',
